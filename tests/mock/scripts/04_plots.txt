@@ -1,0 +1,101 @@
+# Each kind of shape on the real plot screen. F5 F5 clears between scenes.
+
+# Points with lines, and one without.
+F1 3+2i EXE EXE
+F1 -2+i EXE RIGHT EXE
+F1 -1-4i EXE EXE
+F1 2,3p/4 EXE EXE
+F6
+SHOT plot_points
+MENU
+EXIT F5 F5
+
+# Circle, disc, exterior; solid and dashed.
+F1 F2 EXE 1+2i EXE 3 EXE
+F6
+SHOT plot_circle
+EXIT F5 F5
+F1 F2 RIGHT EXE 1+i EXE 2 EXE
+F1 F2 RIGHT RIGHT EXE -3-i EXE 1.5 EXE
+F6
+SHOT plot_discs_strict_and_not
+EXIT F5 F5
+F1 F2 RIGHT RIGHT RIGHT RIGHT EXE 0 EXE 2 EXE
+F6
+SHOT plot_exterior_solid
+EXIT F5 F5
+F1 F2 RIGHT RIGHT RIGHT EXE 0 EXE 2 EXE
+F6
+SHOT plot_exterior_dashed
+EXIT F5 F5
+
+# Half-line.
+F1 F3 EXE 1 EXE p/3 EXE
+F6
+SHOT plot_halfline
+EXIT F5 F5
+F1 F3 EXE 0 EXE 7p/2 EXE
+F6
+SHOT plot_halfline_normalised_down
+EXIT F5 F5
+
+# Wedges.
+F1 F3 RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT EXE 1+i EXE -p/4 EXE p/2 EXE
+F6
+SHOT plot_wedge_range
+EXIT F5 F5
+F1 F3 RIGHT EXE -1 EXE p/3 EXE
+F6
+SHOT plot_wedge_lt
+EXIT F5 F5
+F1 F3 RIGHT RIGHT RIGHT RIGHT EXE 0 EXE 3p/4 EXE
+F6
+SHOT plot_wedge_ge
+EXIT F5 F5
+F1 F3 RIGHT RIGHT EXE 0 EXE p EXE
+F6
+SHOT plot_wedge_le_pi_solid_edge
+EXIT F5 F5
+F1 F3 RIGHT EXE 0 EXE p EXE
+F6
+SHOT plot_wedge_lt_pi_dashed_edge
+EXIT F5 F5
+
+# Bisector and half-planes.
+F1 F4 EXE 1 EXE -i EXE
+F6
+SHOT plot_bisector
+EXIT F5 F5
+F1 F4 RIGHT RIGHT EXE 3 EXE -1+2i EXE
+F6
+SHOT plot_halfplane_a
+EXIT F5 F5
+F1 F4 RIGHT RIGHT RIGHT EXE 3 EXE -1+2i EXE
+F6
+SHOT plot_halfplane_b
+EXIT F5 F5
+
+# Overlaps.
+F1 F2 RIGHT RIGHT EXE 1+i EXE 2 EXE
+F1 F2 RIGHT EXE -1 EXE 2.5 EXE
+F1 F4 RIGHT RIGHT EXE 3 EXE -1+2i EXE
+F1 2+3i EXE EXE
+F6
+SHOT plot_overlap_three
+EXIT F5 F5
+F1 F2 RIGHT RIGHT EXE -2 EXE 3 EXE
+F1 F2 RIGHT RIGHT EXE 2 EXE 3 EXE
+F1 F2 RIGHT EXE 2i EXE 3 EXE
+F1 F2 RIGHT EXE -2i EXE 3 EXE
+F1 F3 RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT EXE 0 EXE -p/4 EXE p/4 EXE
+F1 F4 RIGHT RIGHT EXE -1 EXE 1+i EXE
+F1 F3 RIGHT RIGHT RIGHT RIGHT EXE -3-3i EXE p/2 EXE
+F1 F2 RIGHT RIGHT RIGHT EXE 0 EXE 4 EXE
+F6
+SHOT plot_overlap_eight
+MENU
+F4
+SHOT info_from_plot
+F6
+SHOT plot_after_info
+EXIT F5 F5

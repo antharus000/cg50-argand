@@ -1,0 +1,86 @@
+# The list with 8 items, a full list, editing, delete, double-press clear, and MENU.
+
+# 1 point, default line. 2 point, no line.
+F1 3+2i EXE EXE
+F1 -2+i EXE RIGHT EXE
+SHOT list_2_points
+# 3 circle =, 4 disc <=, 5 half-line, 6 wedge range, 7 bisector =, 8 half-plane <
+F1 F2 EXE 1+2i EXE 3 EXE
+F1 F2 RIGHT RIGHT EXE -2i EXE 1 EXE
+F1 F3 EXE 1 EXE p/3 EXE
+F1 F3 RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT EXE 1 EXE -p/4 EXE p/2 EXE
+F1 F4 EXE 1 EXE -i EXE
+F1 F4 RIGHT EXE 0 EXE 2 EXE
+SHOT list_8
+MENU
+UP UP UP
+SHOT list_8_selected_5
+
+# Full: the error, and back to the list.
+F1
+SHOT error_list_full
+MENU
+EXIT
+MARK
+
+# EXE and F2 open the same editor; EXIT loses nothing.
+EXE
+SHOT edit_item_halfline
+MARK
+EXIT
+F2
+SAME
+EXIT
+
+# Edit an item: change the half-line's theta, with SAVE.
+EXE DOWN DOWN AC p/6
+SHOT edit_item_changed
+F6
+SHOT list_8_item_5_edited
+
+# Edit a polar one: the editor shows the text as typed, the list the exact form.
+UP UP UP UP
+EXE AC 2,p/3 EXE EXE
+SHOT list_item_1_polar
+EXE
+SHOT edit_item_polar_as_typed
+EXIT
+
+# A long preview truncates with .. on the list, and wraps on the editor.
+DOWN DOWN
+EXE DOWN AC 123456789/7+987654321/11i EXE AC 123456 EXE
+SHOT list_long_truncated
+EXE
+SHOT edit_long_preview_wraps
+EXIT
+DOWN DOWN DOWN DOWN
+EXE DOWN AC 123456789/7+987654321/11i DOWN AC 123456789/13+987654321/17i
+SHOT edit_long_preview_2_rows
+UP AC 123456789/7r999999937,p/6 DOWN AC 123456787/7r999999929,p/6
+SHOT edit_long_preview_over_3_rows
+EXIT
+UP UP UP UP
+
+# Delete: later items move up and take the colours of their new positions.
+F3
+SHOT list_after_delete
+UP UP
+F3
+F3
+SHOT list_after_3_deletes
+MENU
+
+# Clear needs a second press; another key in between cancels it.
+F5
+SHOT list_clear_notice
+MENU
+SHOT list_clear_notice_after_menu
+DOWN
+SHOT list_clear_cancelled
+F5
+EXIT
+F5
+F5
+SHOT list_cleared
+F3
+SHOT list_empty_delete_notice

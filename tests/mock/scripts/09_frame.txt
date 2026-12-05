@@ -1,0 +1,13 @@
+# The LCD frame is solid magenta on every screen, and comes back after MENU.
+
+FRAME F81F
+F1
+FRAME F81F
+EXIT
+F6
+FRAME F81F
+F4
+FRAME F81F
+EXIT EXIT
+MENU
+FRAME F81F

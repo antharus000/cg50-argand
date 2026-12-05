@@ -1,0 +1,106 @@
+# The empty list, typing each template, and MENU on each screen.
+SHOT list_empty
+MENU
+EXE
+SHOT list_empty_exe_notice
+F5
+SHOT list_empty_clear_notice
+F6
+SHOT plot_empty
+MENU
+EXIT
+
+# Point: the blank preview, then i and a fraction.
+F1
+SHOT edit_point_blank
+MENU
+3+2i
+SHOT edit_point_typed
+DOWN
+SHOT edit_point_line_row
+RIGHT
+SHOT edit_point_line_no
+LEFT
+UP
+AC
+1/2-3/4i
+SHOT edit_point_frac
+AC
+r2+r3i
+SHOT edit_point_surd
+AC
+2,p/3
+SHOT edit_point_polar
+AC
+r2,-3p/4
+SHOT edit_point_polar_surd
+AC
+2,p/5
+SHOT edit_point_polar_noexact
+AC
+-i
+SHOT edit_point_minus_i
+
+# Circle: each sign.
+F2
+SHOT edit_circle_blank
+RIGHT
+SHOT edit_circle_lt
+RIGHT
+SHOT edit_circle_le
+RIGHT
+SHOT edit_circle_gt
+RIGHT
+SHOT edit_circle_ge
+MENU
+RIGHT
+SHOT edit_circle_eq
+LEFT LEFT LEFT
+DOWN
+1+2i
+EXE
+3
+SHOT edit_circle_typed
+
+# Arg: every sign, including the ranges with their extra row.
+F3
+SHOT edit_arg_kept_a
+# The sign was kept from the circle: step from <= back to =, then forward through all 9.
+LEFT LEFT RIGHT
+SHOT edit_arg_next
+RIGHT RIGHT RIGHT RIGHT
+SHOT edit_arg_range_lt_lt
+DOWN
+AC
+1
+DOWN
+-p/4
+DOWN
+p/2
+SHOT edit_arg_range_typed
+UP UP UP
+RIGHT
+SHOT edit_arg_range_le_lt
+RIGHT
+SHOT edit_arg_range_lt_le
+RIGHT
+SHOT edit_arg_range_le_le
+RIGHT
+SHOT edit_arg_eq
+DOWN DOWN
+AC
+p/3
+SHOT edit_arg_theta
+
+# Bisect: a stays, a range sign would fall back to =.
+F4
+SHOT edit_bisect_blank
+DOWN DOWN
+-i
+SHOT edit_bisect_typed
+UP UP
+RIGHT RIGHT
+SHOT edit_bisect_le
+MENU
+EXIT
+SHOT list_after_cancel_still_empty

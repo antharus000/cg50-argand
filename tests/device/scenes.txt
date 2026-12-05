@@ -1,0 +1,16 @@
+# Key runs for tests/run_device_tests.ps1, as "name: tokens" (see keys.py).
+# Each must finish on the emulated SH image with no fault and with every frame the same as
+# the host's. The first four are wedges, which read n*84 back from MACL in plot_draw: a
+# build without -mnomacsave faults on them or draws them wrongly.
+wedges: F1 F3 RIGHT EXE 1 EXE 1 EXE F1 F3 RIGHT*5 EXE -2+i EXE -p/3 EXE 1 EXE F1 F2 RIGHT EXE 1-i EXE 2 EXE F6
+wedge_wide: F1 F3 RIGHT*5 EXE 2+i EXE -3p/4 EXE 3p/4 EXE F6 DOWN*30
+wedge_lt: F1 F3 RIGHT EXE 1 EXE p/2 EXE F6 F2 F2 F3 F3 F3 LEFT*12 RIGHT*12 UP*12 DOWN*12
+wedge_range: F1 F3 RIGHT*5 EXE 0 EXE -p/4 EXE p/4 EXE F6 F2 F2 F3 F3 F3 LEFT*40 RIGHT*40 UP*40 DOWN*40
+# Every template together, with zoom, pan and the Info screen.
+mixed: F1 3+2i EXE EXE F1 F2 RIGHT*2 EXE 1+i EXE 2 EXE F1 F2 RIGHT*3 EXE -1 EXE 3/2 EXE F1 F3 EXE 1 EXE p/3 EXE F1 F3 RIGHT*8 EXE i EXE -p/4 EXE p/2 EXE F1 F4 RIGHT EXE 1 EXE -i EXE F1 F4 RIGHT*3 EXE r2 EXE r3i EXE F1 2,p/5 EXE EXE F6 F2*3 F3*5 F1 LEFT*4 UP*4 F4 DOWN*20 F6 F6 F4 F6
+# Eight regions at once, including those that compute a root per row.
+regions: F1 F2 RIGHT*2 EXE 1 EXE 4 EXE F1 F2 RIGHT*3 EXE -1 EXE 4 EXE F1 F2 RIGHT*2 EXE i EXE 4 EXE F1 F2 RIGHT*3 EXE -i EXE 4 EXE F1 F3 RIGHT*5 EXE 1+i EXE -3p/4 EXE p/2 EXE F1 F3 RIGHT*5 EXE -1-i EXE -3p/4 EXE 3p/4 EXE F1 F4 RIGHT EXE 1-i EXE 2+3i EXE F1 F4 RIGHT*3 EXE -1+i EXE 2+3i EXE F6 F2*3 F1 F3*3 RIGHT*3 UP*3
+# Refused and accepted pairs near the "too close to draw" limit.
+close: F1 F4 RIGHT*2 EXE 999999999/1000000000 EXE 999999998/999999999 EXE EXE EXIT F1 F4 RIGHT*2 EXE 99999/100000 EXE 100000/100001 EXE F6 F4 F6
+# Info with eight moduli that take the longest to simplify; the second F4 must be cheap.
+info: F1 99999989/99999971+99999989/9999991i EXE EXE F1 99999971/99999989+9999991/99999989i EXE EXE F1 99999959/99999971+99999989/9999973i EXE EXE F1 99999941/99999989+9999973/99999971i EXE EXE F1 99999931/99999971+9999991/9999973i EXE EXE F1 99999847/99999989+9999973/9999991i EXE EXE F1 99999839/99999971+99999971/9999991i EXE EXE F1 99999827/99999989+99999989/9999973i EXE EXE F4 F6 F4 F6

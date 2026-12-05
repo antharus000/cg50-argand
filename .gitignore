@@ -1,0 +1,19 @@
+# PrizmSDK 0.6 is not kept in the repository; see README "Rebuilding"
+sdk/
+
+# Build and test outputs
+*.o
+*.elf
+*.bin
+*.map
+*.exe
+*.pdb
+build/
+out/
+__pycache__/
+*.pyc
+
+# Editor and OS files
+.vscode/
+Thumbs.db
+desktop.ini

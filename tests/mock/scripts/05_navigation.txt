@@ -1,0 +1,115 @@
+# Auto-fit, zoom, pan, limits, off-screen axes and keeping the view.
+
+F1 F2 RIGHT RIGHT EXE 1+i EXE 2 EXE
+F1 3+2i EXE EXE
+F6
+SHOT nav_fit
+MARK
+
+# In and out again come back, by tabs and by + and both minus keys.
+F2 F3
+SAME
+PLUS F3
+SAME
+F2 MINUS
+SAME
+F2 PMINUS
+SAME
+F2
+SHOT nav_in_once
+F2 F2
+SHOT nav_in_three
+F1
+SAME
+
+F3 F3 F3 F3
+SHOT nav_out_four
+F1
+SAME
+
+# Pan by 1/8 of the view, and back. Rays and shading stay right as axes leave.
+RIGHT RIGHT
+SHOT nav_pan_right_2
+LEFT LEFT
+SAME
+UP UP UP UP
+SHOT nav_pan_up_4
+DOWN DOWN DOWN DOWN
+SAME
+
+# The view stays across BACK, and across MENU.
+F2 RIGHT
+MARK
+EXIT
+F6
+SAME
+MENU
+SAME
+F4
+F6
+SAME
+F1
+
+# A list change refits; an edit too; a cancelled edit keeps the view.
+F2 F2
+MARK
+EXIT
+EXE EXIT
+F6
+SAME
+SHOT nav_view_kept
+EXIT
+F1 -9 EXE EXE
+F6
+SHOT nav_refit_after_add
+EXIT
+
+# Axes off the plot: tick labels at the edges.
+F5 F5
+F1 2+i EXE EXE
+F6
+F2
+UP UP UP UP UP UP UP UP UP UP
+SHOT nav_real_axis_off_below
+RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT
+SHOT nav_both_axes_off
+F1
+LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT
+LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT LEFT
+SHOT nav_imag_axis_off_right
+F1
+DOWN DOWN DOWN DOWN DOWN DOWN DOWN DOWN DOWN DOWN DOWN DOWN
+DOWN DOWN DOWN DOWN DOWN DOWN DOWN DOWN
+SHOT nav_real_axis_off_above
+
+# Zoom limits, each with its notice, and the notice leaves with the next key.
+F1
+F2 F2 F2 F2 F2 F2 F2 F2 F2 F2 F2 F2 F2 F2 F2 F2 F2 F2
+SHOT nav_zoomed_in_far
+F2 F2 F2
+SHOT nav_zoom_in_limit
+MENU
+RIGHT
+SHOT nav_pan_at_tiny_scale
+F1
+F3 F3 F3 F3 F3 F3 F3 F3 F3 F3 F3 F3 F3 F3 F3 F3 F3 F3 F3 F3
+SHOT nav_zoomed_out_far
+F3 F3 F3 F3 F3 F3 F3 F3 F3 F3 F3 F3 F3 F3 F3 F3 F3 F3 F3 F3
+SHOT nav_zoom_out_limit
+F1
+EXIT
+
+# Big numbers: E-notation in the labels.
+F5 F5
+F1 1000000000+1000000000i EXE EXE
+F1 F2 RIGHT RIGHT EXE -500000000 EXE 200000000 EXE
+F6
+SHOT nav_big_numbers
+EXIT
+
+# Small ones.
+F5 F5
+F1 0.0001+0.0002i EXE EXE
+F6
+SHOT nav_small_numbers
+EXIT

@@ -1,0 +1,96 @@
+# Each error, with its screen and the cursor back on the offending field.
+
+# Blank.
+F1 EXE EXE
+SHOT error_empty_z
+EXE
+SHOT error_empty_z_back
+
+# Does not parse.
+3++2i F6
+SHOT error_syntax
+F6
+AC
+# Two real terms.
+1+r2 F6
+SHOT error_two_terms
+EXIT
+AC
+# Zero denominator.
+1/0 F6
+SHOT error_zero_den
+EXIT
+AC
+# Over the limit.
+10000000000 F6
+SHOT error_limit
+MENU
+EXIT
+AC
+# Negative modulus.
+-2,p/3 F6
+SHOT error_neg_modulus
+EXIT
+AC
+
+# r = 0, and r not real.
+F2 DOWN 0 EXE 0 F6
+SHOT error_r_zero
+EXIT
+SHOT error_r_zero_back_on_r
+AC 2i F6
+SHOT error_r_not_real
+EXIT
+AC -1 F6
+SHOT error_r_negative
+EXIT
+
+# a = b, including by different forms.
+F4 DOWN AC 2 EXE 2+0i F6
+SHOT error_same_a_b
+EXIT
+UP AC 1 DOWN AC 2,0 UP AC 2 F6
+SHOT error_same_polar
+EXIT
+AC
+
+# alpha >= beta and angles out of range.
+F3 RIGHT RIGHT RIGHT RIGHT RIGHT DOWN AC 0 DOWN p/2 DOWN p/3 F6
+SHOT error_alpha_ge_beta
+EXIT
+SHOT error_alpha_back_on_alpha
+AC -4 F6
+SHOT error_alpha_out_of_range
+EXIT
+AC 0 DOWN AC 4 F6
+SHOT error_beta_out_of_range
+EXIT
+
+# One-sided: range and empty sets.
+UP UP UP
+LEFT LEFT LEFT LEFT
+DOWN DOWN
+4 F6
+SHOT error_theta_out_of_range
+EXIT
+AC -p F6
+SHOT error_empty_set
+EXIT
+AC p
+UP UP RIGHT RIGHT F6
+SHOT error_gt_pi_empty
+EXIT
+UP UP RIGHT F6
+SHOT error_ge_pi_not_wedge
+EXIT
+EXIT
+
+# a and b that differ exactly, but too little to draw: the cursor returns to b.
+F1 F4 RIGHT RIGHT EXE 999999999/1000000000 EXE 999999998/999999999 EXE
+SHOT error_too_close
+EXIT
+SHOT error_too_close_editor
+EXIT
+
+# A list full of nothing: the empty list is unchanged.
+SHOT errors_end_list_empty

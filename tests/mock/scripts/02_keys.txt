@@ -1,0 +1,123 @@
+# Each key against its twin: the same screen, by two paths.
+
+# Both minus keys type the same character.
+F1
+-1
+MARK
+AC
+~1
+SAME
+
+# / and the fraction key.
+AC 1/2
+MARK
+AC 1|2
+SAME
+
+# Named keys and one-character keys.
+AC 3+2i
+MARK
+AC 3 PLUS 2 I
+SAME
+AC 2,p/3
+MARK
+AC 2 COMMA PI DIV 3
+SAME
+AC r2
+MARK
+AC ROOT 2
+SAME
+
+# DEL, and typing in the middle.
+AC 1234
+MARK
+LEFT LEFT 9 DEL RIGHT RIGHT
+SAME
+LEFT LEFT LEFT LEFT DEL RIGHT RIGHT RIGHT RIGHT
+SAME
+RIGHT RIGHT RIGHT
+SAME
+
+# A field holds 36 bytes, and says so after that.
+AC 123456789012345678901234567890123456
+SHOT edit_field_full
+MARK
+7
+SHOT edit_field_full_notice
+DEL
+1 DEL 6
+SAME
+
+# SHIFT shows while it waits for its key: a second press or the key itself clears it.
+AC
+MARK
+SHIFT
+DIFFERS
+SHOT edit_shift_on
+SHIFT
+SAME
+SHIFT I
+DEL
+SAME
+SHIFT
+UP UP SHOT edit_shift_on_other_row
+SAME
+
+# Characters on the Line row only give a notice, and change nothing.
+DOWN 5 SHOT edit_line_row_typing_notice
+UP
+SAME
+
+# On the Sign row, characters go to the first field: the same as moving there first.
+# Each template, from a blank a and from one that holds text.
+F2
+MARK
+DOWN 1+2i
+SHOT edit_circle_typed_after_down
+UP
+DIFFERS
+DOWN AC UP
+SAME
+1+2i
+SHOT edit_circle_typed_on_sign_row
+AC UP
+SAME
+F3
+DOWN 7
+MARK
+AC UP
+7
+SAME
+AC UP
+F4
+DOWN 7 8
+MARK
+AC UP
+7 UP 8
+SAME
+AC UP
+F2
+MARK
+
+# Left and right cycle the sign both ways: 5 for circles, 9 for arg.
+RIGHT RIGHT RIGHT RIGHT RIGHT
+SAME
+LEFT LEFT LEFT LEFT LEFT
+SAME
+F3
+MARK
+RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT RIGHT
+SAME
+LEFT
+SHOT edit_arg_last_sign
+RIGHT
+SAME
+
+# A sign the new template lacks falls back to =; POINT remembers the sign.
+LEFT F2
+SHOT edit_circle_after_range_sign
+MARK
+F1
+F2
+SAME
+EXIT
