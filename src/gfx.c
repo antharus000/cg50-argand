@@ -14,13 +14,56 @@
 
 static unsigned short *g_vram;
 
+/*
+ * The OS clears the LCD frame while GetKey waits, so a frame drawn only when the screen is drawn
+ * shows for an instant after each key. A timer therefore paints it again about 20 times a second,
+ * all the time the add-in runs, including while GetKey blocks. It must not paint while the VRAM is
+ * being copied to the LCD (that moves the LCD's write window), so gfx_present and gfx_begin raise
+ * g_busy around their OS calls. SetQuitHandler removes the timer when the user leaves the add-in
+ * through the main menu, so the OS never calls code that is no longer there.
+ */
+#define FRAME_TIMER_MS 50
+static volatile int g_busy;
+static int g_timer;
+
+static void frame_tick(void)
+{
+    if (!g_busy)
+        DrawFrame(FRAME_COLOR);
+}
+
+static void frame_timer_stop(void)
+{
+    if (g_timer != 0) {
+        Timer_Stop(g_timer);
+        Timer_Deinstall(g_timer);
+        g_timer = 0;
+    }
+}
+
+static void frame_timer_start(void)
+{
+    int id;
+
+    for (id = 1; id <= 5 && g_timer == 0; id++)
+        if (Timer_Install(id, frame_tick, FRAME_TIMER_MS) >= 0) {
+            g_timer = id;
+            Timer_Start(id);
+            SetQuitHandler(frame_timer_stop);
+        }
+}
+
 void gfx_begin(void)
 {
+    g_busy = 1;
     EnableStatusArea(3);
     Bdisp_EnableColor(1);
     FrameColor(1, FRAME_COLOR);
     DrawFrame(FRAME_COLOR);
+    g_busy = 0;
     g_vram = (unsigned short *)GetVRAMAddress();
+    if (g_timer == 0)
+        frame_timer_start();
 }
 
 unsigned short *gfx_vram(void)
@@ -70,7 +113,10 @@ void gfx_str(int x, int y, const char *text, unsigned short color)
 
 void gfx_present(void)
 {
+    g_busy = 1;
     Bdisp_PutDisp_DD();
+    DrawFrame(FRAME_COLOR);
+    g_busy = 0;
 }
 
 int gfx_shift_on(void)

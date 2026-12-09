@@ -133,3 +133,35 @@ __attribute__((section(".pretext"))) void initialize(void)
         __asm__ volatile("trapa #1");
 }
 #endif
+
+/* The frame timer of gfx.c: nothing fires here, so installing it must simply succeed. */
+int Timer_Install(int id, void (*handler)(void), int elapse)
+{
+    (void)id;
+    (void)handler;
+    (void)elapse;
+    return 0;
+}
+
+int Timer_Deinstall(int id)
+{
+    (void)id;
+    return 0;
+}
+
+int Timer_Start(int id)
+{
+    (void)id;
+    return 0;
+}
+
+int Timer_Stop(int id)
+{
+    (void)id;
+    return 0;
+}
+
+void SetQuitHandler(void (*handler)(void))
+{
+    (void)handler;
+}
